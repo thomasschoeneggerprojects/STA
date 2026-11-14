@@ -1,25 +1,25 @@
-# Sport TA website
+# STA Software — GitHub Pages Website
 
-Static, responsive Sport TA landing page ready for GitHub Pages.
+Statische, responsive Website ohne Framework, Buildprozess oder Server.
 
-## Files
-- `index.html` — platform landing page with FitTA and future app placeholder
-- `fitta.html` — FitTA detail page (marked in development)
-- `styles.css` — responsive dark-theme styling
-- `script.js` — mobile menu and copyright year
-- `assets/favicon.svg` — simple Sport TA favicon
+## Veröffentlichen
 
-## Publish to GitHub Pages
-1. Create a public GitHub repository (e.g. `sport-ta`).
-2. Upload all files and the `assets/` folder to its root.
-3. Open **Settings → Pages** and choose **Deploy from a branch**, `main`, `/ (root)`.
-4. Save. Your site will appear at `https://YOUR-USERNAME.github.io/sport-ta/`.
+1. Repository auf GitHub anlegen (z. B. `sta-website`).
+2. Alle Dateien **aus diesem Verzeichnis** direkt in das Repository-Root hochladen.
+3. GitHub → **Settings → Pages → Build and deployment → Deploy from a branch**.
+4. Branch `main`, Ordner `/(root)` auswählen und speichern.
+5. Website öffnen unter `https://DEIN-BENUTZERNAME.github.io/sta-website/`.
 
-## Update the app links
-`fitta.html` currently has a coming-soon message. Add real Google Play, Windows, or App Store links when the application is released. The site makes no claims that an app is already available.
+Für eine persönliche oder Organisationsseite kann das Repository `DEIN-BENUTZERNAME.github.io` heißen.
 
-## Add more Sport TA apps
-Copy and adapt a card in `index.html` under `.app-grid`, and create a dedicated details page or link to the new app's landing page. Change the second placeholder card when ready.
+## Anpassen
 
-## Notes
-No build tools or hosting backend are needed. Google Fonts are loaded from the network; system font fallbacks are supplied.
+- **Spiele:** `index.html` und einzelne Unterseiten in `games/*/index.html`
+- **Design:** `assets/css/style.css`
+- **Kontaktadresse:** `assets/js/main.js` → `STA_CONFIG.contactEmail` (leerer Wert zeigt einen Konfigurationshinweis)
+- **Logo:** `assets/img/sta-mark.png` (aus der zuletzt ausgewählten mittleren STA-Logo-Variante freigestellt und eingefärbt)
+- **Business:** Im Menü bewusst nicht sichtbar; kann später ergänzt werden.
+
+Alle Links sind relative Pfade und funktionieren auch in GitHub-Pages-Projekt-Repositories.
+
+Hinweis: Impressum und Datenschutzhinweise müssen vor öffentlichem Launch nach der tatsächlich geltenden Rechtslage ergänzt werden.
