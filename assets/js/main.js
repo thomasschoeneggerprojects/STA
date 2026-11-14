@@ -1,5 +1,14 @@
 // Static GitHub Pages website. Configure a company email to activate the email link.
-const STA_CONFIG = { contactEmail: "" };
+const STA_CONFIG = {
+  contactEmail: "",
+  downloads: {
+    dartta: {
+      googlePlay: "",
+      windows: "",
+      appStore: ""
+    }
+  }
+};
 
 const STA_I18N = {
   "STA Startseite": "STA home page",
@@ -193,9 +202,29 @@ function createLanguageSwitch() {
   header.insertBefore(switcher, menuToggle);
 }
 
+function initializeDownloadLinks() {
+  const downloads = STA_CONFIG.downloads?.dartta ?? {};
+  document.querySelectorAll('[data-download-platform]').forEach(link => {
+    const url = downloads[link.dataset.downloadPlatform];
+    if (!url) {
+      link.removeAttribute('href');
+      link.setAttribute('aria-disabled', 'true');
+      link.classList.add('is-disabled');
+      return;
+    }
+
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-disabled', 'false');
+    link.classList.remove('is-disabled');
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   createLanguageSwitch();
   setLanguage(getInitialLanguage());
+  initializeDownloadLinks();
 
   const toggle = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.main-nav');
