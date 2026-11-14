@@ -55,7 +55,14 @@ const STA_I18N = {
   "Symbol für FitTA": "FitTA symbol",
   "STA entwickelt hochwertige Software-Anwendungen und Games.": "STA develops high-quality software applications and games.",
   "Über uns | STA Software": "About us | STA Software",
-  "Kontakt | STA Software": "Contact | STA Software"
+  "Kontakt | STA Software": "Contact | STA Software",
+  "DartTA ist der schnelle Offline-Darts-Zähler für X01, Cricket, Shanghai, Training und mehr.": "DartTA is the fast offline darts scorer for X01, Cricket, Shanghai, training and more.",
+  "DartTA – Darts Zähler & Bot | STA Software": "DartTA – Darts Scorer & Bot | STA Software",
+  "Datenschutzerklärung für die DartTA App.": "Privacy policy for the DartTA app.",
+  "DartTA – Datenschutzerklärung | STA Software": "DartTA – Privacy Policy | STA Software",
+  "DartTA App-Icon": "DartTA app icon",
+  "Produktmerkmale": "Product features",
+  "DartTA Spielmodi": "DartTA game modes"
 };
 
 const STA_I18N_REVERSE = Object.fromEntries(
@@ -109,6 +116,15 @@ function setLanguage(language, persist = false) {
   translateAttributes(language);
   document.documentElement.lang = language;
   if (persist) localStorage.setItem('sta-language', language);
+
+  document.querySelectorAll('[data-lang]').forEach(element => {
+    element.hidden = element.dataset.lang !== language;
+  });
+  document.querySelectorAll('[data-src-de][data-src-en]').forEach(image => {
+    image.src = language === 'de' ? image.dataset.srcDe : image.dataset.srcEn;
+    const alt = language === 'de' ? image.dataset.altDe : image.dataset.altEn;
+    if (alt) image.alt = alt;
+  });
 
   document.querySelectorAll('.language-option').forEach(button => {
     const isActive = button.dataset.language === language;

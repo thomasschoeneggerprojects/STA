@@ -1,0 +1,140 @@
+:root {
+  --dart-red: #ff605c;
+  --dart-green: #4fd3ad;
+  --dart-blue: #48a9f8;
+  --dart-purple: #a77bf4;
+  --dart-ink: #09131e;
+}
+
+.dartta-page { overflow: hidden; }
+.dartta-page [hidden] { display: none !important; }
+
+.dartta-hero {
+  min-height: 760px;
+  padding: 40px 0 0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 76% 38%, rgba(62, 206, 166, .15), transparent 28%),
+    radial-gradient(circle at 20% 10%, rgba(28, 124, 242, .14), transparent 32%),
+    linear-gradient(140deg, #07111c 0%, #07182a 62%, #081522 100%);
+}
+
+.dartta-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image: linear-gradient(rgba(78,153,205,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(78,153,205,.055) 1px,transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to right, black, transparent 78%);
+}
+
+.dartta-hero .shell { position: relative; }
+.dartta-hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 60px; }
+.dartta-copy { padding: 48px 0 110px; position: relative; z-index: 2; }
+.product-lockup { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+.product-lockup .kicker { margin: 0 0 5px; }
+.product-label { margin: 0; color: #8fa7bd; font-size: 11px; font-weight: 850; letter-spacing: .16em; }
+.app-icon { width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 16px 46px rgba(0, 0, 0, .35); }
+.dartta-copy h1 { margin: 0 0 20px; font-size: clamp(68px, 8vw, 112px); letter-spacing: -.075em; }
+.dartta-copy h1 span, .dartta-heading h2 span, .modes-layout h2 span { color: var(--dart-green); }
+.dartta-lead { max-width: 620px; margin-bottom: 28px; color: #b9c9d8; font-size: 18px; line-height: 1.75; }
+.product-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.product-badges > span { padding: 8px 13px; border: 1px solid rgba(93, 209, 179, .24); border-radius: 100px; background: rgba(33, 118, 100, .1); color: #b4c8d8; font-size: 11px; font-weight: 780; letter-spacing: .04em; }
+.product-badges strong { color: var(--dart-green); }
+.availability { display: flex; align-items: center; gap: 9px; margin: 22px 0 0; color: #849caf; font-size: 12px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #f0bd54; box-shadow: 0 0 13px rgba(240, 189, 84, .7); }
+
+.hero-phone { height: 690px; align-self: end; position: relative; display: flex; align-items: flex-start; justify-content: center; }
+.hero-phone img { position: relative; z-index: 2; width: min(430px, 90%); border-radius: 28px 28px 0 0; box-shadow: 0 35px 90px rgba(0, 0, 0, .5); transform: translateY(26px) rotate(1.5deg); }
+.phone-glow { position: absolute; top: 18%; left: 10%; width: 80%; aspect-ratio: 1; border-radius: 50%; background: rgba(68, 210, 171, .14); filter: blur(75px); }
+
+.dartta-section { padding: 100px 0; background: #07111d; }
+.dartta-heading { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 50px; margin-bottom: 42px; }
+.dartta-heading h2, .modes-layout h2, .privacy-callout h2 { margin: 0; font-size: clamp(38px, 5vw, 62px); line-height: 1.08; letter-spacing: -.055em; }
+.dartta-heading > p { margin: 0; color: #9db1c4; line-height: 1.8; }
+.feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dart-feature { min-height: 290px; padding: 27px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, #102131, #0a1724); position: relative; overflow: hidden; }
+.dart-feature::after { content: ""; position: absolute; width: 160px; height: 160px; top: -70px; right: -60px; border-radius: 50%; background: currentColor; opacity: .06; }
+.dart-feature-red { color: var(--dart-red); }
+.dart-feature-blue { color: var(--dart-blue); }
+.dart-feature-green { color: var(--dart-green); }
+.dart-feature-purple { color: var(--dart-purple); }
+.feature-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 55px; border-radius: 13px; background: currentColor; color: #07111d; font-size: 22px; }
+.dart-feature-red .feature-icon { background: var(--dart-red); }
+.dart-feature-blue .feature-icon { background: var(--dart-blue); }
+.dart-feature-green .feature-icon { background: var(--dart-green); }
+.dart-feature-purple .feature-icon { background: var(--dart-purple); }
+.dart-feature h3 { margin-bottom: 11px; color: #f5faff; font-size: 21px; letter-spacing: -.025em; }
+.dart-feature p { margin: 0; color: #96aabd; font-size: 13px; line-height: 1.75; }
+
+.modes-section { padding: 100px 0; border-block: 1px solid var(--line); background: radial-gradient(circle at 18% 45%, rgba(255, 89, 86, .08), transparent 28%), linear-gradient(120deg, #0b1a28, #08131f); }
+.modes-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: center; }
+.modes-layout > div:first-child > p:last-child { max-width: 430px; color: #9cb1c4; line-height: 1.8; }
+.mode-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.mode-grid > div { padding: 21px 22px; border: 1px solid rgba(149, 185, 214, .14); border-radius: 12px; background: rgba(17, 39, 57, .7); transition: transform .2s, border-color .2s; }
+.mode-grid > div:hover { transform: translateY(-3px); border-color: rgba(79, 211, 173, .4); }
+.mode-grid strong { display: block; margin-bottom: 4px; color: #edf7ff; }
+.mode-grid small { color: #7992a7; }
+
+.screenshots-section { background: #06101a; }
+.screenshot-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 15px; align-items: start; }
+.screenshot-grid figure { margin: 0; min-width: 0; }
+.screenshot-grid img { display: block; width: 100%; border: 1px solid rgba(128, 177, 211, .18); border-radius: 16px; background: #0a1721; box-shadow: 0 16px 36px rgba(0, 0, 0, .25); transition: transform .25s, border-color .25s; }
+.screenshot-grid img:hover { transform: translateY(-7px); border-color: rgba(79, 211, 173, .5); }
+.screenshot-grid figcaption { padding: 12px 4px 0; color: #7f98ad; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+
+.privacy-callout { padding: 60px 0; border-top: 1px solid var(--line); background: linear-gradient(105deg, #0b2d2b, #071825 72%); }
+.privacy-callout-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 26px; }
+.privacy-mark { display: grid; place-items: center; width: 68px; height: 68px; border: 1px solid rgba(79, 211, 173, .45); border-radius: 50%; color: var(--dart-green); background: rgba(79, 211, 173, .09); font-size: 30px; }
+.privacy-callout .kicker { margin-bottom: 9px; }
+.privacy-callout h2 { font-size: clamp(28px, 3vw, 42px); }
+.privacy-callout p:last-child { margin: 10px 0 0; color: #9eb5c4; }
+
+.policy-hero { padding: 78px 0 52px; border-bottom: 1px solid var(--line); background: radial-gradient(circle at 80% 20%, rgba(79, 211, 173, .13), transparent 28%), #07131f; }
+.policy-hero h1 { margin-bottom: 14px; font-size: clamp(42px, 6vw, 70px); }
+.policy-hero .lead { margin-bottom: 0; }
+.policy-content { padding: 70px 0 100px; background: #07111d; }
+.policy-card { max-width: 820px; margin: 0 auto; padding: 42px; border: 1px solid var(--line); border-radius: 18px; background: #0b1b2a; }
+.policy-card h2 { margin: 34px 0 10px; font-size: 22px; color: #eef8ff; }
+.policy-card h2:first-of-type { margin-top: 24px; }
+.policy-card p, .policy-card li { color: #a8bccd; line-height: 1.8; }
+.policy-card a { color: var(--dart-green); text-decoration: underline; text-underline-offset: 3px; }
+.policy-card .effective { color: #7892a7; font-size: 13px; }
+
+@media (max-width: 980px) {
+  .dartta-hero-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .screenshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+}
+
+@media (max-width: 800px) {
+  .dartta-hero { min-height: auto; }
+  .dartta-hero-grid { grid-template-columns: 1fr; }
+  .dartta-copy { padding: 35px 0 40px; }
+  .hero-phone { height: 540px; }
+  .hero-phone img { width: min(380px, 78vw); }
+  .dartta-heading, .modes-layout { grid-template-columns: 1fr; gap: 25px; }
+  .privacy-callout-inner { grid-template-columns: auto 1fr; }
+  .privacy-callout .btn { grid-column: 2; justify-self: start; }
+}
+
+@media (max-width: 620px) {
+  .dartta-hero { padding-top: 28px; }
+  .dartta-copy h1 { font-size: 68px; }
+  .dartta-lead { font-size: 16px; }
+  .hero-phone { height: 470px; }
+  .dartta-section, .modes-section { padding: 70px 0; }
+  .feature-grid, .mode-grid { grid-template-columns: 1fr; }
+  .dart-feature { min-height: 235px; }
+  .feature-icon { margin-bottom: 35px; }
+  .screenshot-grid { display: flex; overflow-x: auto; gap: 15px; margin-right: -16px; padding: 0 16px 18px 0; scroll-snap-type: x mandatory; }
+  .screenshot-grid figure { flex: 0 0 72%; scroll-snap-align: start; }
+  .privacy-callout-inner { grid-template-columns: 1fr; }
+  .privacy-mark { width: 54px; height: 54px; }
+  .privacy-callout .btn { grid-column: 1; }
+  .policy-card { padding: 25px 20px; }
+}
