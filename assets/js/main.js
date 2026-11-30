@@ -16,6 +16,10 @@ const STA_I18N = {
   "Hauptnavigation": "Main navigation",
   "Über uns": "About us",
   "Kontakt": "Contact",
+  "Unterstützen": "Support",
+  "STA unterstützen": "Support STA",
+  "Unterstütze die unabhängige Entwicklung von STA Software – von Serverkosten bis zu neuen Plattformen.": "Support the independent development of STA Software—from server costs to new platforms.",
+  "STA unterstützen | STA Software": "Support STA | STA Software",
   "Wir entwickeln Software, die mehr kann als funktionieren. Durchdachte Technologie, starkes Design und digitale Erlebnisse mit Energie.": "We develop software that does more than simply work. Thoughtful technology, strong design and energetic digital experiences.",
   "Games entdecken": "Discover games",
   "Mehr über STA": "More about STA",
@@ -202,6 +206,27 @@ function createLanguageSwitch() {
   header.insertBefore(switcher, menuToggle);
 }
 
+function initializeSupportLinks() {
+  const script = document.querySelector('script[src$="assets/js/main.js"]');
+  if (!script) return;
+
+  const supportUrl = new URL('../../support.html', script.src).href;
+  const addSupportLink = (container, className = '') => {
+    if (!container || [...container.querySelectorAll('a')].some(link => link.href === supportUrl)) return;
+
+    const link = document.createElement('a');
+    link.href = supportUrl;
+    link.textContent = 'Unterstützen';
+    if (className) link.className = className;
+
+    const contactLink = [...container.querySelectorAll('a')].find(item => /contact\.html(?:$|#)/.test(item.href));
+    container.insertBefore(link, contactLink ?? null);
+  };
+
+  addSupportLink(document.querySelector('.main-nav'), location.pathname.endsWith('/support.html') ? 'active' : '');
+  addSupportLink(document.querySelector('.footer-links'));
+}
+
 function initializeDownloadLinks() {
   const downloads = STA_CONFIG.downloads?.dartta ?? {};
   document.querySelectorAll('[data-download-platform]').forEach(link => {
@@ -223,6 +248,7 @@ function initializeDownloadLinks() {
 
 document.addEventListener('DOMContentLoaded', () => {
   createLanguageSwitch();
+  initializeSupportLinks();
   setLanguage(getInitialLanguage());
   initializeDownloadLinks();
 
