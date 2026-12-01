@@ -18,6 +18,9 @@ const STA_I18N = {
   "Kontakt": "Contact",
   "Unterstützen": "Support",
   "STA unterstützen": "Support STA",
+  "Datenschutz": "Privacy",
+  "Datenschutzerklärung von STA Software gemäß DSGVO und TKG 2021.": "STA Software privacy policy under the GDPR and Austrian TKG 2021.",
+  "Datenschutz | STA Software": "Privacy | STA Software",
   "Unterstütze die unabhängige Entwicklung von STA Software – von Serverkosten bis zu neuen Plattformen.": "Support the independent development of STA Software—from server costs to new platforms.",
   "STA unterstützen | STA Software": "Support STA | STA Software",
   "Wir entwickeln Software, die mehr kann als funktionieren. Durchdachte Technologie, starkes Design und digitale Erlebnisse mit Energie.": "We develop software that does more than simply work. Thoughtful technology, strong design and energetic digital experiences.",
@@ -227,6 +230,21 @@ function initializeSupportLinks() {
   addSupportLink(document.querySelector('.footer-links'));
 }
 
+function initializeLegalLinks() {
+  const script = document.querySelector('script[src$="assets/js/main.js"]');
+  const footerLinks = document.querySelector('.footer-links');
+  if (!script || !footerLinks) return;
+
+  const privacyUrl = new URL('../../privacy.html', script.src).href;
+  if ([...footerLinks.querySelectorAll('a')].some(link => link.href === privacyUrl)) return;
+
+  const link = document.createElement('a');
+  link.href = privacyUrl;
+  link.textContent = 'Datenschutz';
+  const contactLink = [...footerLinks.querySelectorAll('a')].find(item => /contact\.html(?:$|#)/.test(item.href));
+  footerLinks.insertBefore(link, contactLink ?? null);
+}
+
 function initializeDownloadLinks() {
   const downloads = STA_CONFIG.downloads?.dartta ?? {};
   document.querySelectorAll('[data-download-platform]').forEach(link => {
@@ -249,6 +267,7 @@ function initializeDownloadLinks() {
 document.addEventListener('DOMContentLoaded', () => {
   createLanguageSwitch();
   initializeSupportLinks();
+  initializeLegalLinks();
   setLanguage(getInitialLanguage());
   initializeDownloadLinks();
 
