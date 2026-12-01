@@ -245,6 +245,89 @@ function initializeLegalLinks() {
   footerLinks.insertBefore(link, contactLink ?? null);
 }
 
+const CONSENT_STORAGE_KEY = 'sta-consent';
+const CONSENT_VERSION = 1;
+
+function getSiteUrl(relativePath) {
+  const script = document.querySelector('script[src$="assets/js/main.js"]');
+  return script ? new URL(`../../${relativePath}`, script.src).href : relativePath;
+}
+
+function hasCurrentConsent() {
+  try {
+    const storedConsent = JSON.parse(localStorage.getItem(CONSENT_STORAGE_KEY));
+    return storedConsent?.version === CONSENT_VERSION && storedConsent?.choice === 'all';
+  } catch {
+    return false;
+  }
+}
+
+function showConsentBanner() {
+  if (document.getElementById('cookie-consent')) return;
+
+  const language = document.documentElement.lang === 'en' ? 'en' : 'de';
+  const banner = document.createElement('section');
+  banner.id = 'cookie-consent';
+  banner.className = 'cookie-consent';
+  banner.setAttribute('role', 'dialog');
+  banner.setAttribute('aria-modal', 'false');
+  banner.setAttribute('aria-labelledby', 'cookie-consent-title');
+  banner.setAttribute('aria-describedby', 'cookie-consent-description');
+  banner.innerHTML = `
+    <div class="cookie-consent-head">
+      <span class="cookie-consent-icon" aria-hidden="true">✓</span>
+      <h2 id="cookie-consent-title"><span data-lang="de">Cookies & Datenschutz</span><span data-lang="en" hidden>Cookies & privacy</span></h2>
+    </div>
+    <p id="cookie-consent-description">
+      <span data-lang="de">Wir speichern nur deine Sprachwahl und diese Einwilligung im Browser. Es gibt keine Analyse-, Marketing- oder Werbe-Cookies. „Alle akzeptieren“ aktiviert kein Tracking.</span>
+      <span data-lang="en" hidden>We only store your language choice and this consent in your browser. There are no analytics, marketing or advertising cookies. “Accept all” does not activate tracking.</span>
+    </p>
+    <div class="cookie-consent-actions">
+      <a class="cookie-consent-link" href="${getSiteUrl('privacy.html')}"><span data-lang="de">Datenschutz lesen</span><span data-lang="en" hidden>Read privacy policy</span></a>
+      <button class="btn btn-primary" type="button" data-consent-accept><span data-lang="de">Alle akzeptieren</span><span data-lang="en" hidden>Accept all</span></button>
+    </div>`;
+
+  banner.querySelectorAll('[data-lang]').forEach(element => {
+    element.hidden = element.dataset.lang !== language;
+  });
+  document.body.appendChild(banner);
+
+  banner.querySelector('[data-consent-accept]').addEventListener('click', () => {
+    try {
+      localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify({
+        version: CONSENT_VERSION,
+        choice: 'all',
+        acceptedAt: new Date().toISOString()
+      }));
+    } catch {
+      // The banner can still be dismissed when browser storage is unavailable.
+    }
+    banner.classList.add('is-leaving');
+    window.setTimeout(() => banner.remove(), 220);
+  });
+}
+
+function initializeConsentBanner() {
+  const stylesheet = document.createElement('link');
+  stylesheet.rel = 'stylesheet';
+  stylesheet.href = getSiteUrl('assets/css/consent.css');
+  document.head.appendChild(stylesheet);
+
+  if (!hasCurrentConsent()) showConsentBanner();
+
+  document.querySelectorAll('[data-cookie-settings]').forEach(button => {
+    button.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(CONSENT_STORAGE_KEY);
+      } catch {
+        // Continue by showing the banner when storage is unavailable.
+      }
+      showConsentBanner();
+      document.querySelector('[data-consent-accept]')?.focus();
+    });
+  });
+}
+
 function initializeDownloadLinks() {
   const downloads = STA_CONFIG.downloads?.dartta ?? {};
   document.querySelectorAll('[data-download-platform]').forEach(link => {
@@ -269,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeSupportLinks();
   initializeLegalLinks();
   setLanguage(getInitialLanguage());
+  initializeConsentBanner();
   initializeDownloadLinks();
 
   const toggle = document.querySelector('.menu-toggle');
