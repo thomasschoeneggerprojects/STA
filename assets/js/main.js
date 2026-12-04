@@ -6,6 +6,11 @@ const STA_CONFIG = {
       googlePlay: "",
       windows: "",
       appStore: ""
+    },
+    biketa: {
+      googlePlay: "",
+      windows: "",
+      appStore: ""
     }
   }
 };
@@ -78,7 +83,15 @@ const STA_I18N = {
   "DartTA – Datenschutzerklärung | STA Software": "DartTA – Privacy Policy | STA Software",
   "DartTA App-Icon": "DartTA app icon",
   "Produktmerkmale": "Product features",
-  "DartTA Spielmodi": "DartTA game modes"
+  "DartTA Spielmodi": "DartTA game modes",
+  "BikeTA ist die Indoor-Cycling-App für Smart-Trainer: Rennen, Training und Workouts auf virtuellen Strecken in 3D.": "BikeTA is the indoor cycling app for smart trainers: races, training and workouts on virtual 3D routes.",
+  "BikeTA – Indoor Cycling | STA Software": "BikeTA – Indoor Cycling | STA Software",
+  "BikeTA App-Icon": "BikeTA app icon",
+  "Canyon-Strecke bei Sonnenuntergang": "Canyon route at sunset",
+  "Trainingsstrecke": "Training route",
+  "Neon-Stadt bei Nacht": "Neon city at night",
+  "Strecke mit Statistik": "Route with statistics",
+  "Strecken-Editor": "Route editor"
 };
 
 const STA_I18N_REVERSE = Object.fromEntries(
@@ -329,8 +342,8 @@ function initializeConsentBanner() {
 }
 
 function initializeDownloadLinks() {
-  const downloads = STA_CONFIG.downloads?.dartta ?? {};
   document.querySelectorAll('[data-download-platform]').forEach(link => {
+    const downloads = STA_CONFIG.downloads?.[link.dataset.downloadApp ?? 'dartta'] ?? {};
     const url = downloads[link.dataset.downloadPlatform];
     if (!url) {
       link.removeAttribute('href');

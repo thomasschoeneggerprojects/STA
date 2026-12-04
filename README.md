@@ -18,6 +18,7 @@ Für eine persönliche oder Organisationsseite kann das Repository `DEIN-BENUTZE
 - **Design:** `assets/css/style.css`
 - **Kontaktadresse:** `assets/js/main.js` → `STA_CONFIG.contactEmail` (leerer Wert zeigt einen Konfigurationshinweis)
 - **DartTA-Downloads:** `assets/js/main.js` → `STA_CONFIG.downloads.dartta` (Google Play, Windows und App Store werden durch Eintragen der jeweiligen URL aktiviert)
+- **BikeTA-Downloads:** `assets/js/main.js` → `STA_CONFIG.downloads.biketa` (gleiches Prinzip). Die Android-App verlinkt `games/biketa/{en,de,es}/`, `…/privacy-policy.html` und `…/terms-of-use.html` – diese Pfade nicht umbenennen.
 - **Logo:** `assets/img/sta-mark.png` (aus der zuletzt ausgewählten mittleren STA-Logo-Variante freigestellt und eingefärbt)
 - **Business:** Im Menü bewusst nicht sichtbar; kann später ergänzt werden.
 
