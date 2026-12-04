@@ -1,0 +1,236 @@
+/* FitTA product page – builds on assets/css/style.css (same shell, header, buttons, kicker, footer). */
+:root {
+  --fit-green: #4ed2a0;
+  --fit-blue: #3d9be9;
+  --fit-brand: #1e90ff;
+  --fit-gold: #f2c14e;
+  --fit-orange: #ff9a4a;
+  --fit-purple: #a77bf4;
+  --fit-ink: #0e151d;
+}
+
+.fitta-page { overflow: hidden; }
+.fitta-page [hidden] { display: none !important; }
+
+/* Hero */
+.fitta-hero {
+  min-height: 740px;
+  padding: 40px 0 0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(circle at 74% 42%, rgba(78, 210, 160, .14), transparent 30%),
+    radial-gradient(circle at 92% 8%, rgba(30, 144, 255, .16), transparent 30%),
+    radial-gradient(circle at 18% 12%, rgba(28, 124, 242, .12), transparent 32%),
+    linear-gradient(140deg, #07111c 0%, #07182a 62%, #081522 100%);
+}
+.fitta-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image: linear-gradient(rgba(78,153,205,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(78,153,205,.055) 1px,transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to right, black, transparent 78%);
+}
+.fitta-hero::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  bottom: 70px;
+  width: 52%;
+  height: 60px;
+  pointer-events: none;
+  opacity: .5;
+  background:
+    linear-gradient(var(--fit-brand), var(--fit-brand)) 0 0 / 100% 2px no-repeat,
+    linear-gradient(var(--fit-blue), var(--fit-blue)) 0 22px / 100% 2px no-repeat,
+    linear-gradient(var(--fit-green), var(--fit-green)) 0 44px / 100% 2px no-repeat;
+  transform: skewY(-3deg);
+  mask-image: linear-gradient(to right, transparent, black 30%, black 70%, transparent);
+}
+.fitta-hero .shell { position: relative; z-index: 1; }
+.fitta-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; }
+.fitta-copy { padding: 44px 0 120px; position: relative; z-index: 2; }
+.product-lockup { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+.product-lockup .kicker { margin: 0 0 5px; }
+.product-label { margin: 0; color: #8fa7bd; font-size: 11px; font-weight: 850; letter-spacing: .16em; }
+.app-icon { width: 76px; height: 76px; padding: 6px; border-radius: 20px; background: #fff; box-shadow: 0 16px 46px rgba(0, 0, 0, .35); object-fit: contain; }
+.fitta-copy h1 { margin: 0 0 14px; font-size: clamp(68px, 8vw, 112px); line-height: 1; letter-spacing: -.075em; }
+.fitta-copy h1 span,
+.fitta-heading h2 span,
+.split-layout h2 span,
+.download-heading h2 span { color: var(--fit-green); }
+.fitta-slogan { margin: 0 0 18px; color: var(--fit-green); font-size: clamp(18px, 2vw, 22px); font-weight: 850; letter-spacing: -.01em; }
+.fitta-lead { max-width: 600px; margin: 0 0 28px; color: #b9c9d8; font-size: 18px; line-height: 1.75; }
+.product-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+.product-badges > span { padding: 8px 13px; border: 1px solid rgba(78, 210, 160, .26); border-radius: 100px; background: rgba(33, 118, 100, .1); color: #b4c8d8; font-size: 11px; font-weight: 780; letter-spacing: .04em; }
+.product-badges strong { color: var(--fit-green); }
+.availability { display: flex; align-items: center; gap: 9px; margin: 22px 0 0; color: #849caf; font-size: 12px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #f0bd54; box-shadow: 0 0 13px rgba(240, 189, 84, .7); }
+
+/* Hero app mock-up with the animated athlete */
+.hero-stage { position: relative; display: grid; place-items: center; padding: 30px 0 60px; }
+.stage-glow { position: absolute; top: 12%; left: 12%; width: 76%; aspect-ratio: 1; border-radius: 50%; background: rgba(78, 210, 160, .13); filter: blur(80px); }
+.stage-logo { position: absolute; right: -8%; top: 0; width: 62%; opacity: .07; pointer-events: none; }
+.workout-card {
+  position: relative;
+  z-index: 2;
+  width: min(400px, 100%);
+  padding: 22px;
+  border: 1px solid rgba(146, 197, 242, .16);
+  border-radius: 28px;
+  background: linear-gradient(160deg, #18232e, #0e151d 70%);
+  box-shadow: 0 35px 90px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .04);
+  transform: rotate(1.5deg);
+}
+.workout-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.workout-number { color: var(--fit-green); font-size: 11px; font-weight: 900; letter-spacing: .14em; }
+.workout-title { margin: 2px 0 0; color: #f3f6f8; font-size: 22px; font-weight: 850; letter-spacing: -.02em; }
+.workout-chip { padding: 5px 10px; border-radius: 100px; background: rgba(255, 154, 74, .12); color: var(--fit-orange); font-size: 10px; font-weight: 850; letter-spacing: .06em; white-space: nowrap; }
+.workout-figure { margin: 16px 0 14px; border-radius: 20px; background: radial-gradient(ellipse at 50% 85%, rgba(78, 210, 160, .1), transparent 60%), #121c26; border: 1px solid rgba(146, 197, 242, .08); }
+.workout-figure svg { display: block; width: 100%; height: auto; }
+.workout-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.workout-stats > div { padding: 11px 12px; border-radius: 14px; background: #18232e; }
+.workout-stats small { display: block; color: #9eacb8; font-size: 9px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+.workout-stats strong { display: block; margin-top: 2px; color: #f3f6f8; font-size: 20px; font-variant-numeric: tabular-nums; }
+.workout-stats strong em { color: #6f8496; font-size: 13px; font-style: normal; }
+.workout-progress { height: 6px; margin-top: 14px; overflow: hidden; border-radius: 100px; background: #22303c; }
+.workout-progress span { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--fit-brand), var(--fit-green)); transition: width .4s; }
+.floating-tag { position: absolute; z-index: 3; padding: 10px 14px; border: 1px solid rgba(78, 210, 160, .35); border-radius: 12px; background: rgba(11, 30, 40, .92); color: #d8f7ec; font-size: 11px; font-weight: 850; letter-spacing: .06em; box-shadow: 0 16px 40px rgba(0, 0, 0, .35); backdrop-filter: blur(8px); }
+.floating-tag b { color: var(--fit-gold); }
+.tag-streak { left: -2%; top: 22%; }
+.tag-level { right: -4%; top: 4%; border-color: rgba(30, 144, 255, .4); }
+.tag-level b { color: #7cc0ff; }
+
+/* Downloads (same pattern as the other STA product pages) */
+.download-section { padding: 72px 0; border-bottom: 1px solid var(--line); background: linear-gradient(120deg, #081726, #07111d); }
+.download-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 30px; }
+.download-heading h2 { margin: 0; font-size: clamp(34px, 4.5vw, 52px); line-height: 1.1; letter-spacing: -.05em; }
+.download-heading > p { margin: 0; color: #96aabd; line-height: 1.8; }
+.download-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.download-card { min-width: 0; padding: 22px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: center; border: 1px solid rgba(141, 183, 212, .17); border-radius: 15px; background: #0d2030; transition: transform .2s, border-color .2s, background .2s; }
+.download-card:not(.is-disabled):hover { transform: translateY(-4px); border-color: rgba(78, 210, 160, .48); background: #10283a; }
+.download-card.is-disabled { cursor: not-allowed; opacity: .72; }
+.download-icon { grid-row: 1 / span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 13px; background: rgba(78, 210, 160, .12); color: var(--fit-green); font-size: 23px; font-weight: 900; }
+.download-windows .download-icon { color: #54b4ff; background: rgba(72, 169, 248, .12); }
+.download-apple .download-icon { color: #c3cbd3; background: rgba(195, 203, 211, .1); font-size: 21px; }
+.download-copy { min-width: 0; display: flex; flex-direction: column; }
+.download-copy small { color: #7891a6; font-size: 9px; font-weight: 900; letter-spacing: .16em; }
+.download-copy strong { margin: 1px 0 3px; color: #f3f9ff; font-size: 22px; line-height: 1.2; }
+.download-copy > span { overflow: hidden; color: #8199ad; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.download-state { grid-column: 2; justify-self: start; margin-top: 8px; padding: 4px 8px; border: 1px solid rgba(239, 188, 82, .28); border-radius: 100px; color: #e7bc60; background: rgba(239, 188, 82, .07); font-size: 9px; font-weight: 850; letter-spacing: .07em; text-transform: uppercase; }
+
+/* Sections */
+.fitta-section { padding: 100px 0; background: #07111d; }
+.fitta-section.alt { background: linear-gradient(160deg, #081a2b, #07111d 70%); border-block: 1px solid var(--line); }
+.fitta-heading { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 50px; margin-bottom: 42px; }
+.fitta-heading h2, .split-layout h2, .privacy-callout h2 { margin: 0; font-size: clamp(38px, 5vw, 62px); line-height: 1.08; letter-spacing: -.055em; }
+.fitta-heading > p { margin: 0; color: #9db1c4; line-height: 1.8; }
+
+/* Feature cards */
+.feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.fit-feature { min-height: 290px; padding: 27px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, #102131, #0a1724); position: relative; overflow: hidden; transition: transform .22s, border-color .22s; }
+.fit-feature:hover { transform: translateY(-5px); border-color: currentColor; }
+.fit-feature::after { content: ""; position: absolute; width: 160px; height: 160px; top: -70px; right: -60px; border-radius: 50%; background: currentColor; opacity: .06; }
+.fit-feature .feature-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 55px; border-radius: 13px; background: currentColor; font-size: 22px; }
+.fit-feature .feature-icon span { color: #07111d; font-weight: 900; }
+.fit-feature h3 { margin-bottom: 11px; color: #f5faff; font-size: 21px; letter-spacing: -.025em; }
+.fit-feature p { margin: 0; color: #96aabd; font-size: 13px; line-height: 1.75; }
+.tone-green { color: var(--fit-green); }
+.tone-blue { color: var(--fit-blue); }
+.tone-orange { color: var(--fit-orange); }
+.tone-purple { color: var(--fit-purple); }
+.tone-gold { color: var(--fit-gold); }
+
+/* Exercise categories */
+.split-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 70px; align-items: center; }
+.split-layout h2 ~ p:not(.fine-print) { margin-top: 24px; }
+.split-layout > div:first-child > p:not(.kicker) { max-width: 430px; color: #9cb1c4; line-height: 1.8; }
+.category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.category-grid > div { position: relative; padding: 18px 18px 20px; border: 1px solid rgba(149, 185, 214, .14); border-radius: 13px; background: rgba(17, 39, 57, .7); transition: transform .2s, border-color .2s; }
+.category-grid > div:hover { transform: translateY(-3px); border-color: rgba(78, 210, 160, .4); }
+.category-grid .cat-no { display: block; margin-bottom: 14px; color: var(--fit-green); font-size: 11px; font-weight: 900; letter-spacing: .14em; }
+.category-grid strong { display: block; margin-bottom: 4px; color: #edf7ff; font-size: 15px; line-height: 1.35; }
+.category-grid small { color: #7992a7; font-size: 12px; }
+.category-grid .cat-count { position: absolute; top: 14px; right: 16px; color: #f3f6f8; font-size: 22px; font-weight: 900; letter-spacing: -.04em; }
+.category-grid .cat-strong { border-color: rgba(78, 210, 160, .3); background: linear-gradient(145deg, rgba(23, 66, 62, .75), rgba(17, 39, 57, .7)); }
+.fine-print { margin-top: 18px; color: #6f879b; font-size: 12px; line-height: 1.7; }
+
+/* Training plans */
+.plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.plan-card { display: flex; flex-direction: column; min-height: 220px; padding: 24px; border: 1px solid var(--line); border-radius: 17px; background: linear-gradient(145deg, #102131, #0a1724); transition: transform .22s, border-color .22s; }
+.plan-card:hover { transform: translateY(-5px); border-color: rgba(78, 210, 160, .4); }
+.plan-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.plan-meta span { padding: 4px 9px; border-radius: 100px; font-size: 9px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; background: rgba(255, 255, 255, .05); color: #9eacb8; }
+.plan-meta .lvl-1 { color: var(--fit-green); background: rgba(78, 210, 160, .1); }
+.plan-meta .lvl-2 { color: #7cc0ff; background: rgba(61, 155, 233, .12); }
+.plan-meta .lvl-3 { color: var(--fit-orange); background: rgba(255, 154, 74, .12); }
+.plan-meta .lvl-4 { color: #ff7a76; background: rgba(255, 96, 92, .12); }
+.plan-card h3 { margin: 0 0 8px; color: #f1f8ff; font-size: 20px; letter-spacing: -.02em; }
+.plan-card p { flex: 1; margin: 0 0 18px; color: #93a9bd; font-size: 13px; line-height: 1.7; }
+.plan-facts { display: flex; gap: 18px; padding-top: 14px; border-top: 1px solid var(--line); color: #7f98ad; font-size: 12px; font-weight: 750; }
+.plan-facts b { color: #e5f1fb; }
+
+/* Workflow steps */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: step; }
+.step { position: relative; padding: 30px 27px 28px; border: 1px solid var(--line); border-radius: 17px; background: rgba(13, 32, 48, .7); }
+.step::before { counter-increment: step; content: "0" counter(step); display: block; margin-bottom: 26px; color: transparent; font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -.06em; -webkit-text-stroke: 1px rgba(78, 210, 160, .55); }
+.step h3 { margin-bottom: 10px; color: #f1f8ff; font-size: 20px; }
+.step p { margin: 0; color: #97adc1; font-size: 14px; line-height: 1.75; }
+.step ul { margin: 16px 0 0; padding: 0; list-style: none; }
+.step li { padding: 6px 0; color: #b7cce0; font-size: 13px; }
+.step li::before { content: "↗"; margin-right: 10px; color: var(--fit-green); font-weight: 900; }
+
+/* Privacy + health callouts */
+.privacy-callout { padding: 64px 0; border-top: 1px solid var(--line); background: linear-gradient(105deg, #0b2d2b, #071825 72%); }
+.privacy-callout.health { background: linear-gradient(105deg, #2a1f10, #071825 72%); }
+.privacy-callout-inner { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 30px; }
+.privacy-mark { display: grid; place-items: center; width: 70px; height: 70px; border: 1px solid rgba(78, 210, 160, .45); border-radius: 50%; color: var(--fit-green); background: rgba(78, 210, 160, .09); font-size: 30px; }
+.privacy-mark.warn { border-color: rgba(242, 193, 78, .45); color: var(--fit-gold); background: rgba(242, 193, 78, .09); }
+.privacy-callout .kicker { margin-bottom: 9px; }
+.privacy-callout h2 { font-size: clamp(28px, 3.2vw, 42px); }
+.privacy-callout p:last-child { margin: 10px 0 0; max-width: 680px; color: #9eb5c4; line-height: 1.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .workout-progress span { transition: none; }
+}
+
+@media (max-width: 980px) {
+  .fitta-hero-grid { gap: 20px; }
+  .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .download-grid { grid-template-columns: 1fr; }
+  .split-layout { grid-template-columns: 1fr; gap: 34px; }
+  .plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 800px) {
+  .fitta-hero { min-height: auto; }
+  .fitta-hero::after { display: none; }
+  .fitta-hero-grid { grid-template-columns: 1fr; }
+  .fitta-copy { padding: 35px 0 10px; }
+  .hero-stage { padding-bottom: 70px; }
+  .fitta-heading, .download-heading { grid-template-columns: 1fr; gap: 25px; }
+  .steps { grid-template-columns: 1fr; }
+  .privacy-callout-inner { grid-template-columns: auto 1fr; }
+  .privacy-callout .btn { grid-column: 2; justify-self: start; }
+}
+
+@media (max-width: 620px) {
+  .fitta-hero { padding-top: 28px; }
+  .fitta-copy h1 { font-size: 68px; }
+  .fitta-lead { font-size: 16px; }
+  .fitta-section { padding: 70px 0; }
+  .feature-grid, .plan-grid { grid-template-columns: 1fr; }
+  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fit-feature { min-height: 235px; }
+  .fit-feature .feature-icon { margin-bottom: 35px; }
+  .workout-card { transform: none; padding: 16px; }
+  .tag-streak { left: 0; top: auto; bottom: 10px; }
+  .tag-level { right: 0; top: 0; }
+  .privacy-callout-inner { grid-template-columns: 1fr; }
+  .privacy-mark { width: 54px; height: 54px; }
+  .privacy-callout .btn { grid-column: 1; }
+}

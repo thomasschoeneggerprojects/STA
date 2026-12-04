@@ -11,6 +11,11 @@ const STA_CONFIG = {
       googlePlay: "",
       windows: "",
       appStore: ""
+    },
+    fitta: {
+      googlePlay: "",
+      windows: "",
+      appStore: ""
     }
   }
 };
@@ -91,7 +96,12 @@ const STA_I18N = {
   "Trainingsstrecke": "Training route",
   "Neon-Stadt bei Nacht": "Neon city at night",
   "Strecke mit Statistik": "Route with statistics",
-  "Strecken-Editor": "Route editor"
+  "Strecken-Editor": "Route editor",
+  "FitTA ist dein Trainingsbegleiter mit animierten Übungen, fertigen Trainingsplänen und Fortschritt – offline, ohne Konto und ohne Werbung.": "FitTA is your training companion with animated exercises, ready-made training plans and progress tracking – offline, without an account and without ads.",
+  "FitTA – Animierte Übungen & Trainingspläne | STA Software": "FitTA – Animated Exercises & Training Plans | STA Software",
+  "FitTA App-Icon": "FitTA app icon",
+  "FitTA Übungskategorien": "FitTA exercise categories",
+  "Animierte Figur zeigt eine Kniebeuge": "Animated figure demonstrating a squat"
 };
 
 const STA_I18N_REVERSE = Object.fromEntries(
