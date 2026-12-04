@@ -99,6 +99,9 @@ const STA_I18N_REVERSE = Object.fromEntries(
 );
 
 function getInitialLanguage() {
+  const forcedLanguage = document.documentElement.dataset.forceLanguage;
+  if (forcedLanguage === 'de' || forcedLanguage === 'en') return forcedLanguage;
+
   const savedLanguage = localStorage.getItem('sta-language');
   if (savedLanguage === 'de' || savedLanguage === 'en') return savedLanguage;
 
@@ -163,9 +166,12 @@ function setLanguage(language, persist = false) {
 
   const switcher = document.querySelector('.language-switch');
   switcher?.setAttribute('aria-label', language === 'de' ? 'Sprache wählen' : 'Choose language');
+  window.dispatchEvent(new CustomEvent('sta:languagechange', { detail: { language } }));
 }
 
 function createLanguageSwitch() {
+  if (document.documentElement.dataset.forceLanguage) return;
+
   const header = document.querySelector('.header-inner');
   const menuToggle = header?.querySelector('.menu-toggle');
   if (!header || !menuToggle) return;
