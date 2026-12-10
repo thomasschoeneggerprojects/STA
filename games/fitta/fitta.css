@@ -234,3 +234,4 @@
   .privacy-mark { width: 54px; height: 54px; }
   .privacy-callout .btn { grid-column: 1; }
 }
+.fitta-muscle { fill-opacity: var(--fitta-muscle-opacity, 1); }

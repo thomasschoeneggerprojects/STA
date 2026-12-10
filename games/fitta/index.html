@@ -86,48 +86,9 @@
                     </linearGradient>
                   </defs>
                   <line x1="30" y1="264" x2="270" y2="264" stroke="url(#fitGround)" stroke-width="2"/>
-                  <ellipse cx="156" cy="265" rx="46" ry="6" fill="#000" opacity=".28"/>
-
-                  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <!-- far side -->
-                    <path stroke="#1c5687" stroke-width="18" d="M146 150 L146 206 L142 258 L162 260">
-                      <animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;.5;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
-                        values="M146 150 L146 206 L142 258 L162 260;M114 178 L164 190 L142 258 L162 260;M114 178 L164 190 L142 258 L162 260;M146 150 L146 206 L142 258 L162 260;M146 150 L146 206 L142 258 L162 260"/>
-                    </path>
-                    <path stroke="#1c5687" stroke-width="12" d="M148 84 L146 118 L148 150">
-                      <animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;.5;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
-                        values="M148 84 L146 118 L148 150;M148 122 L184 130 L216 128;M148 122 L184 130 L216 128;M148 84 L146 118 L148 150;M148 84 L146 118 L148 150"/>
-                    </path>
-
-                    <!-- torso -->
-                    <path stroke="#1e90ff" stroke-width="28" d="M150 74 L150 148">
-                      <animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;.5;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
-                        values="M150 74 L150 148;M155 113 L119 176;M155 113 L119 176;M150 74 L150 148;M150 74 L150 148"/>
-                    </path>
-
-                    <!-- near leg + quadriceps highlight (muscle focus) -->
-                    <path stroke="#3d9be9" stroke-width="19" d="M150 150 L154 206 L150 258 L171 260">
-                      <animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;.5;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
-                        values="M150 150 L154 206 L150 258 L171 260;M118 178 L170 186 L150 258 L171 260;M118 178 L170 186 L150 258 L171 260;M150 150 L154 206 L150 258 L171 260;M150 150 L154 206 L150 258 L171 260"/>
-                    </path>
-                    <path stroke="#ff9a4a" stroke-width="10" d="M151 158 L153 198">
-                      <animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;.5;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
-                        values="M151 158 L153 198;M127 180 L161 185;M127 180 L161 185;M151 158 L153 198;M151 158 L153 198"/>
-                      <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" keyTimes="0;.4;.5;.9;1" values=".45;1;1;.45;.45"/>
-                    </path>
-
-                    <!-- near arm -->
-                    <path stroke="#3d9be9" stroke-width="13" d="M150 84 L156 118 L158 150">
-                      <animate id="fitta-rep" attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;.5;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1"
-                        values="M150 84 L156 118 L158 150;M151 122 L189 124 L221 120;M151 122 L189 124 L221 120;M150 84 L156 118 L158 150;M150 84 L156 118 L158 150"/>
-                    </path>
-                  </g>
-
-                  <!-- faceless head -->
-                  <circle cx="150" cy="50" r="17" fill="#3d9be9">
-                    <animate attributeName="cx" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;.5;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="150;167;167;150;150"/>
-                    <animate attributeName="cy" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.4;.5;.9;1" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" values="50;91;91;50;50"/>
-                  </circle>
+                  <ellipse cx="152" cy="265" rx="40" ry="5" fill="#000" opacity=".28"/>
+                  <!-- athlete drawn by fitta.js with the app's body shapes (skin "fitta-athlete", side view) -->
+                  <g class="fitta-figure" data-fit-figure transform="translate(142 264) scale(1.32)"></g>
                 </svg>
               </div>
 
